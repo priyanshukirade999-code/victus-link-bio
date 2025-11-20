@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Resonance — Victus Link-in-Bio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050406;
+    --card:#0b0b0d;
+    --glow: rgba(255,255,255,0.12);
+    --accent:#ffffff;
+  }
+  html,body{height:100%;margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .wrap{width:380px;max-width:92vw}
+  .victus { transform-origin: bottom center; animation:flipOpen .9s cubic-bezier(.2,.9,.3,1) both; }
+  @keyframes flipOpen {
+    0% { transform: rotateX(78deg) translateY(14px); opacity:0 }
+    60% { opacity:1 }
+    100% { transform: rotateX(0deg) translateY(0); opacity:1 }
+  }
+  .laptop{background:linear-gradient(180deg,#070709,#0b0b0d); border-radius:12px; padding:12px; box-shadow: 0 28px 80px rgba(0,0,0,0.6), 0 0 80px var(--glow); border:1px solid rgba(255,255,255,0.03)}
+  .screen{height:220px;border-radius:8px;overflow:hidden;position:relative;background:#000;border:1px solid rgba(255,255,255,0.02); box-shadow: inset 0 -40px 80px rgba(0,0,0,0.55);}
+  .wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.02) saturate(1.05);transition:transform 14s linear, opacity 1.2s ease; transform:scale(1.02)}
+  .glow-overlay{position:absolute;inset:0;pointer-events:none; background:
+    radial-gradient(600px 200px at 15% 20%, rgba(255,255,255,0.02), transparent 8%),
+    radial-gradient(600px 200px at 85% 80%, rgba(0,150,255,0.03), transparent 10%); mix-blend-mode:screen; opacity:0.9;
+    animation:neonPulse 6s ease-in-out infinite;}
+  @keyframes neonPulse { 0%{opacity:0.85; transform:translateY(0)} 50%{opacity:1; transform:translateY(-6px)} 100%{opacity:0.85; transform:translateY(0)} }
+  .base{padding:16px 14px 20px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent); border-radius:10px; margin-top:14px}
+  .app{display:block;text-decoration:none;color:inherit;margin:16px 0;transition:transform .18s ease, box-shadow .18s ease}
+  .app:hover{transform:translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 28px rgba(255,255,255,0.04)}
+  .card{display:inline-block;width:88%;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02)}
+  .icon{height:52px;display:block;margin:0 auto 8px;filter: drop-shadow(0 10px 30px rgba(255,255,255,0.05))}
+  .title{font-weight:700;font-size:16px;letter-spacing:0.2px}
+  .meta{font-size:12px;opacity:0.75;margin-top:4px}
+  .hint{font-size:12px;opacity:0.6;margin-top:12px}
+  @media (max-width:420px){ .screen{height:170px} .icon{height:46px} .wrap{width:92vw} }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="victus">
+      <div class="laptop">
+        <div class="screen" id="screen">
+          <img id="wall" class="wall" src="https://i.imgur.com/eE6Pnzc.jpg" alt="wallpaper">
+          <div class="glow-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="base">
+          <a class="app" id="tvtime-link" href="https://tvtime.com/r/3eGVm" target="_blank" rel="noopener">
+            <div class="card">
+              <img class="icon" src="https://i.imgur.com/lGv7NNV.png" alt="TV Time logo">
+              <div class="title">TV Time</div>
+              <div class="meta">watchlist</div>
+            </div>
+          </a>
+
+          <a class="app" id="taste-link" href="https://www.taste.io/users/priyanshu2005" target="_blank" rel="noopener">
+            <div class="card">
+              <img class="icon" src="https://i.imgur.com/VV8rB0g.png" alt="Taste logo">
+              <div class="title">Taste.io</div>
+              <div class="meta">ratings</div>
+            </div>
+          </a>
+
+          <a class="app" id="letter-link" href="https://boxd.it/dQjur" target="_blank" rel="noopener">
+            <div class="card">
+              <img class="icon" src="https://i.imgur.com/GiLDrgO.png" alt="Letterboxd logo">
+              <div class="title">Letterboxd</div>
+              <div class="meta">movie log</div>
+            </div>
+          </a>
+
+          <div class="hint">Tip: change links or wallpaper anytime by editing index.html.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
